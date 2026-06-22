@@ -97,6 +97,14 @@ last_updated: 2026-06-22
 **Alternatives considered:** Ad hoc manual validation first (rejected because it is easy to miss regressions).
 **Consequences:** New loop behavior, tool behavior, and CLI changes should ship with focused tests.
 
+### Keep the CLI loop opt-in
+**Date:** 2026-06-22
+**Status:** Active
+**Decision:** Support a one-shot task mode by default and use `--loop` or `--interactive` for repeated tasks in the same session.
+**Reasoning:** The harness stays simple for automation while still supporting a running session when a human wants one.
+**Alternatives considered:** Always-interactive CLI (rejected because it is awkward for scripts), background daemon first (rejected because it adds unnecessary operational weight).
+**Consequences:** CLI parsing must allow interactive mode without a task, and the session loop must close cleanly on blank input or exit.
+
 ### Use `.mex` as the project memory system
 **Date:** 2026-06-22
 **Status:** Active

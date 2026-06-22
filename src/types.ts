@@ -33,7 +33,8 @@ export interface CliConfig {
   workspaceRoot: string;
   apiKey?: string;
   maxSteps: number;
-  task: string;
+  interactive: boolean;
+  task?: string;
 }
 
 export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;

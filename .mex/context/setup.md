@@ -42,7 +42,8 @@ last_updated: 2026-06-22
 3. `mex check`
 4. `npm run dev`
 5. `npm run dev -- --model <model> --base-url <http://host:port/v1> "task"`
-6. If you add a new agent/tool/skill package, create the markdown manifest first, then wire the implementation in `src/`.
+6. `npm run dev -- --loop --model <model> --base-url <http://host:port/v1>` to keep the CLI open for multiple turns.
+7. If you add a new agent/tool/skill package, create the markdown manifest first, then wire the implementation in `src/`.
 
 ## Restart
 1. Re-read `AGENTS.md`, `.mex/ROUTER.md`, and `.mex/HEARTBEAT.md`.
@@ -66,6 +67,7 @@ last_updated: 2026-06-22
 - `npm test` - runs the Node test runner
 - `npm run check` - runs the TypeScript type check with no emit
 - `npm run dev -- --model <model> --base-url <url> "<task>"` - runs one agent pass against an OpenAI-compatible endpoint
+- `npm run dev -- --loop --model <model> --base-url <url>` - keeps the CLI session open for repeated tasks
 - `npm run dev -- --workspace <path>` - runs the loop against a specific workspace root
 - `mex heartbeat` - lightweight health check
 - `mex check` - full drift report
@@ -77,6 +79,7 @@ last_updated: 2026-06-22
 - `mex heartbeat` reports stale files - inspect the file list, then resync or update the relevant context/pattern.
 - `mex` is not found - confirm the Node/npm install path and the local package install for the mex CLI.
 - The CLI will refuse to run without a `--model` value or `OPENAI_MODEL`.
+- The CLI will refuse to run without a task unless `--loop` or `--interactive` is set.
 - Node versions older than 22.18 do not meet the native TypeScript requirement for this workspace.
 - Agent/tool/skill folders are documentation-first until a runtime loader is added.
 - [TO BE DETERMINED] first recovery issue after a real runtime service or model provider is added.

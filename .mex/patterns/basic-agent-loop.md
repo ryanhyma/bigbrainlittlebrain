@@ -19,24 +19,26 @@ last_updated: 2026-06-22
 # Basic Agent Loop
 
 ## Context
-Load `architecture.md`, `stack.md`, and `setup.md` before changing the loop. The current design is task-in, chat completion out, with tool calls in the middle.
+Load `architecture.md`, `stack.md`, and `setup.md` before changing the loop. The current design is task-in, chat completion out, with tool calls in the middle. The CLI can run once per task or keep prompting in `--loop` mode.
 
 ## Steps
 1. Write or update a test for the loop behavior before changing code.
-2. Keep the CLI config small: model, base URL, workspace root, task, and step limit.
-3. Send the task to an OpenAI-compatible `/v1/chat/completions` endpoint.
+2. Keep the CLI config small: model, base URL, workspace root, task, step limit, and interactive flag.
+3. In single-pass mode, send the task to an OpenAI-compatible `/v1/chat/completions` endpoint.
 4. Execute any tool calls from the assistant, then feed the results back into the conversation.
-5. Stop when the model returns a final answer.
+5. In loop mode, reuse the same agent runner for each prompted task and stop on blank input or exit.
 
 ## Gotchas
 - Keep imports type-only where they are only used for types.
 - Preserve compatibility with llama.cpp-style responses.
 - Do not let the loop call tools outside the workspace root.
+- Close the interactive prompt cleanly even when a task fails.
 
 ## Verify
 - A task can reach the model.
 - Tool calls execute and round-trip back into the model.
 - The loop returns a final answer instead of hanging.
+- Interactive loop mode accepts multiple tasks and stops on empty input.
 
 ## Debug
 - If the model import path breaks, check native TypeScript module resolution.

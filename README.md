@@ -12,6 +12,7 @@ The project is intentionally lean. Runtime code lives in `src/`, while agent/too
 ```powershell
 npm install
 npm run dev -- --model <model> --base-url <http://host:port/v1> "task"
+npm run dev -- --loop --model <model> --base-url <http://host:port/v1>
 ```
 
 ## Common Commands
@@ -28,6 +29,7 @@ mex check
 
 - Node.js 22.18+ with native TypeScript execution
 - OpenAI-compatible `/v1/chat/completions` endpoint for the first agent loop
+- Optional interactive `--loop` mode for repeated tasks in one session
 - Workspace-scoped file read/write tool only
 - Tests first, then implementation
 - `.mex` for memory, routing, and recurring runbooks

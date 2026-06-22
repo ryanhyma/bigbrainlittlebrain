@@ -26,6 +26,7 @@ This repository is the living workspace for one persistent agent.
 Startup flow: read `AGENTS.md` -> read `.mex/ROUTER.md` -> read `HEARTBEAT.md` -> load the needed context/pattern files.
 The Node/TypeScript bootstrap harness in `src/cli.ts` parses a task, calls an OpenAI-compatible `/v1/chat/completions` endpoint, and lets the model use workspace-scoped file tools.
 The basic loop is: CLI task input -> chat completion request -> optional file tool call(s) -> final model response.
+The CLI can also run in interactive loop mode, where it keeps asking for the next task and runs another agent pass until the session is closed.
 `mex heartbeat` checks whether the current memory is still fresh.
 `mex check` and `mex sync` are the drift-recovery path when context and reality diverge.
 `mex log` records rationale, risks, and decisions that need to persist across sessions.
@@ -35,6 +36,7 @@ There are no real services, machines, containers, or schedules defined yet; thos
 ## Key Components
 - **Workspace memory scaffold** - `.mex/AGENTS.md`, `.mex/ROUTER.md`, `HEARTBEAT.md`, `context/`, and `patterns/` define the current operating contract.
 - **Bootstrap CLI (`src/cli.ts`)** - minimal executable entrypoint for the workspace, parses CLI config and starts the agent loop.
+- **Interactive loop mode** - keeps the CLI session open for multiple tasks in a row without changing the underlying one-pass agent run.
 - **OpenAI-compatible chat client** - sends tasks to a llama.cpp-style endpoint and handles tool-calling responses.
 - **Workspace file tool implementation** - `src/tools/file-tool.ts` provides the read/write helper constrained to the working folder so the agent can inspect and change local files safely.
 - **Agent/tool/skill manifests** - `agents/`, `tools/`, and `skills/` hold human-readable package contracts and pointers back to the runtime code.

@@ -32,6 +32,7 @@ Then read this file fully before doing anything else in this session.
 - `HEARTBEAT.md` exists and defines the workspace health check path
 - Node.js + TypeScript bootstrap harness exists in `src/cli.ts`
 - Basic OpenAI-compatible agent loop works against a llama.cpp-style endpoint
+- Interactive CLI loop mode exists for running multiple agent turns in one session
 - Workspace-only file read/write tool exists in `src/tools/file-tool.ts` and is constrained to the working folder
 - Agent, tool, and skill manifests live under `agents/`, `tools/`, and `skills/` while executable TypeScript stays in `src/`
 - BigBrain and LittleBrain manifests exist as directory-based agent packages
@@ -52,7 +53,7 @@ Then read this file fully before doing anything else in this session.
 **Known issues:**
 - No live runtime services are defined yet
 - No scheduled jobs or background workers are defined yet
-- The agent currently runs as a single task-driven CLI pass, not a daemon
+- The agent is still CLI-driven, not a background daemon
 - The directory manifests are present but still documentation-first, not yet wired into the runtime loop
 - Several operational details remain [TO BE DETERMINED]
 
