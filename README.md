@@ -1,27 +1,38 @@
 # bigbrainlittlebrain
 
-Bare-bones Node.js project for a mini agent harness.
+Minimal agent harness for experimenting with a two-brain setup:
 
-## Setup
+- `bigbrain` for higher-reasoning or ambiguous work
+- `littlebrain` for cheaper, smaller, repeatable tasks
+
+The project is intentionally lean. Runtime code lives in `src/`, while agent/tool/skill contracts live as human-readable markdown manifests in `agents/`, `tools/`, and `skills/`. The `.mex/` scaffold is the project memory layer and should be kept in sync with the real state of the workspace.
+
+## Getting Started
 
 ```powershell
 npm install
+npm run dev -- --model <model> --base-url <http://host:port/v1> "task"
 ```
 
-## Run
+## Common Commands
 
 ```powershell
 npm run dev
-```
-
-## Type-check
-
-```powershell
+npm test
 npm run check
+mex heartbeat
+mex check
 ```
+
+## Current Approach
+
+- Node.js 22.18+ with native TypeScript execution
+- OpenAI-compatible `/v1/chat/completions` endpoint for the first agent loop
+- Workspace-scoped file read/write tool only
+- Tests first, then implementation
+- `.mex` for memory, routing, and recurring runbooks
 
 ## Notes
 
-- This project uses Node's native TypeScript support, so the CLI runs directly from `.ts` sources.
 - Keep TypeScript syntax erasable at runtime so Node can execute files without a build step.
-
+- Update the relevant `.mex` files when the workspace changes in a meaningful way.
