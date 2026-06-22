@@ -1,0 +1,54 @@
+---
+name: architecture
+description: How the major pieces of this project connect and flow. Load when working on system design, integrations, or understanding how components interact.
+triggers:
+  - "architecture"
+  - "system design"
+  - "how does X connect to Y"
+  - "integration"
+  - "flow"
+edges:
+  - target: context/stack.md
+    condition: when specific technology details are needed
+  - target: context/decisions.md
+    condition: when understanding why the architecture is structured this way
+  - target: context/conventions.md
+    condition: when adding a new command, agent folder, or harness capability
+  - target: context/setup.md
+    condition: when the flow involves recovery, restart, or bootstrap steps
+last_updated: 2026-06-22
+---
+
+# Architecture
+
+## System Overview
+This repository is the living workspace for one persistent agent.
+Startup flow: read `AGENTS.md` -> read `.mex/ROUTER.md` -> read `HEARTBEAT.md` -> load the needed context/pattern files.
+The Node/TypeScript bootstrap harness in `src/cli.ts` parses a task, calls an OpenAI-compatible `/v1/chat/completions` endpoint, and lets the model use workspace-scoped file tools.
+The basic loop is: CLI task input -> chat completion request -> optional file tool call(s) -> final model response.
+`mex heartbeat` checks whether the current memory is still fresh.
+`mex check` and `mex sync` are the drift-recovery path when context and reality diverge.
+`mex log` records rationale, risks, and decisions that need to persist across sessions.
+Agent, tool, and skill definitions are written as markdown manifests in `agents/`, `tools/`, and `skills/`, while the executable TypeScript implementation stays under `src/`.
+There are no real services, machines, containers, or schedules defined yet; those remain [TO BE DETERMINED].
+
+## Key Components
+- **Workspace memory scaffold** - `.mex/AGENTS.md`, `.mex/ROUTER.md`, `HEARTBEAT.md`, `context/`, and `patterns/` define the current operating contract.
+- **Bootstrap CLI (`src/cli.ts`)** - minimal executable entrypoint for the workspace, parses CLI config and starts the agent loop.
+- **OpenAI-compatible chat client** - sends tasks to a llama.cpp-style endpoint and handles tool-calling responses.
+- **Workspace file tool implementation** - `src/tools/file-tool.ts` provides the read/write helper constrained to the working folder so the agent can inspect and change local files safely.
+- **Agent/tool/skill manifests** - `agents/`, `tools/`, and `skills/` hold human-readable package contracts and pointers back to the runtime code.
+- **Heartbeat routine** - lightweight operational check that detects stale context and recovery needs.
+- **Drift recovery loop** - `mex check` -> `mex sync --dry-run` -> `mex sync` when memory falls out of date.
+- **Future brains** - bigbrain and littlebrain are still [TO BE DETERMINED] models and routing rules.
+
+## External Dependencies
+The current loop expects a llama.cpp-style OpenAI-compatible endpoint and a local workspace filesystem, but neither is defined as a repo-tracked service or package. No other services, machines, containers, schedules, or model providers have been defined yet.
+
+## What Does NOT Exist Here
+- No cloud service inventory.
+- No container or VM fleet.
+- No scheduler, cron, or background worker.
+- No database, queue, or vector store.
+- No model provider choice yet.
+- No manifest loader that turns agent/tool/skill directories into runtime behavior yet.

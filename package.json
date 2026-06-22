@@ -1,0 +1,23 @@
+{
+  "name": "bigbrainlittlebrain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal agent harness for big-brain API models and little-brain local models.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "bigbrainlittlebrain": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "node ./src/cli.ts",
+    "test": "node --test src/file-tool.test.ts src/agent.test.ts src/cli.test.ts src/cli-runtime.test.ts",
+    "check": "tsc --noEmit",
+    "start": "node ./src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "typescript": "^5.9.2"
+  }
+}
