@@ -5,6 +5,7 @@ import process from "node:process";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { runAgent } from "./agent.ts";
+import { loadEnvFile } from "./env.ts";
 import type { CliConfig } from "./types.ts";
 
 export function parseCliArgs(argv: string[], env: NodeJS.ProcessEnv = process.env): CliConfig {
@@ -126,6 +127,7 @@ export async function runInteractiveLoop(
 }
 
 export async function main(argv = process.argv.slice(2)): Promise<void> {
+  await loadEnvFile();
   const config = parseCliArgs(argv);
   if (config.interactive) {
     const session = readline.createInterface({

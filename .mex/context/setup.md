@@ -58,8 +58,13 @@ last_updated: 2026-06-22
 4. If the workspace needs a fresh task, return to `HEARTBEAT.md` and pick the smallest next step.
 
 ## Environment Variables
-- [TO BE DETERMINED]
-- Needed variables will depend on the first chosen model provider and any future GitHub API usage.
+- `.env` is loaded automatically from the workspace root if present.
+- `OPENAI_BASE_URL` - OpenAI-compatible endpoint root, usually something like `http://127.0.0.1:8080/v1`
+- `OPENAI_MODEL` or `MODEL` - model name to send to the endpoint
+- `OPENAI_API_KEY` - optional key if the endpoint requires one
+- `BIGBRAIN_WORKSPACE` - optional workspace override for the file tool root
+- `BIGBRAIN_MAX_STEPS` - optional step limit for the model/tool loop
+- `BIGBRAIN_INTERACTIVE` - set to `1` to start in loop mode by default
 
 ## Common Commands
 - `npm run dev` - runs the CLI entrypoint directly from TypeScript
@@ -69,6 +74,7 @@ last_updated: 2026-06-22
 - `npm run dev -- --model <model> --base-url <url> "<task>"` - runs one agent pass against an OpenAI-compatible endpoint
 - `npm run dev -- --loop --model <model> --base-url <url>` - keeps the CLI session open for repeated tasks
 - `npm run dev -- --workspace <path>` - runs the loop against a specific workspace root
+- `npm run dev` after creating `.env` - uses the endpoint and model from local configuration
 - `mex heartbeat` - lightweight health check
 - `mex check` - full drift report
 - `mex sync --dry-run` - preview the smallest resync

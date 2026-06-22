@@ -33,6 +33,7 @@ Then read this file fully before doing anything else in this session.
 - Node.js + TypeScript bootstrap harness exists in `src/cli.ts`
 - Basic OpenAI-compatible agent loop works against a llama.cpp-style endpoint
 - Interactive CLI loop mode exists for running multiple agent turns in one session
+- `.env` configuration is loaded automatically for local endpoint defaults
 - Workspace-only file read/write tool exists in `src/tools/file-tool.ts` and is constrained to the working folder
 - Agent, tool, and skill manifests live under `agents/`, `tools/`, and `skills/` while executable TypeScript stays in `src/`
 - BigBrain and LittleBrain manifests exist as directory-based agent packages

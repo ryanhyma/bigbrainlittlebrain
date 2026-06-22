@@ -105,6 +105,14 @@ last_updated: 2026-06-22
 **Alternatives considered:** Always-interactive CLI (rejected because it is awkward for scripts), background daemon first (rejected because it adds unnecessary operational weight).
 **Consequences:** CLI parsing must allow interactive mode without a task, and the session loop must close cleanly on blank input or exit.
 
+### Load local `.env` files instead of using `cross-env`
+**Date:** 2026-06-22
+**Status:** Active
+**Decision:** Load a local `.env` file automatically at runtime and keep shell-specific env helpers out of the initial setup.
+**Reasoning:** It keeps the setup portable, avoids another dependency, and makes local endpoint configuration a file-based workflow.
+**Alternatives considered:** `cross-env` scripts (rejected because they only help with shell syntax, not config files), manual shell exports only (rejected because they are easy to forget and awkward on Windows).
+**Consequences:** The CLI must read `.env` before parsing defaults, and documentation should point people to `.env.example`.
+
 ### Use `.mex` as the project memory system
 **Date:** 2026-06-22
 **Status:** Active

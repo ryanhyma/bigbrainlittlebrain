@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "node ./src/cli.ts",
-    "test": "node --test src/file-tool.test.ts src/agent.test.ts src/cli.test.ts src/cli-runtime.test.ts",
+    "test": "node --test src/env.test.ts src/file-tool.test.ts src/agent.test.ts src/cli.test.ts src/cli-runtime.test.ts",
     "check": "tsc --noEmit",
     "start": "node ./src/cli.ts"
   },

@@ -40,6 +40,7 @@ last_updated: 2026-06-22
 - Markdown frontmatter files in `.mex/` store the workspace memory.
 - Markdown frontmatter also powers the agent, tool, and skill manifests in `agents/`, `tools/`, and `skills/`.
 - `HEARTBEAT.md` stores the current health checklist.
+- `.env` files store local runtime configuration for model endpoints and workspace settings.
 - Git history stores durable change history.
 - `agents/`, `tools/`, and `skills/` store manifest-style markdown contracts for reusable agent pieces.
 - [TO BE DETERMINED] any future event or memory cleanup store.
@@ -50,6 +51,7 @@ last_updated: 2026-06-22
 - No transpile/build pipeline unless it becomes necessary.
 - No monolithic "everything agent" design.
 - No runtime package loader for manifests yet.
+- No cross-env dependency yet.
 
 ## Version Constraints
 Node must be recent enough to run TypeScript natively; keep syntax compatible with runtime type stripping.

@@ -11,9 +11,12 @@ The project is intentionally lean. Runtime code lives in `src/`, while agent/too
 
 ```powershell
 npm install
+npm run dev
 npm run dev -- --model <model> --base-url <http://host:port/v1> "task"
 npm run dev -- --loop --model <model> --base-url <http://host:port/v1>
 ```
+
+Copy [`.env.example`](./.env.example) to `.env` and fill in your local endpoint details if you want the CLI to pick them up automatically.
 
 ## Common Commands
 
@@ -30,6 +33,7 @@ mex check
 - Node.js 22.18+ with native TypeScript execution
 - OpenAI-compatible `/v1/chat/completions` endpoint for the first agent loop
 - Optional interactive `--loop` mode for repeated tasks in one session
+- `.env` support for local endpoint configuration
 - Workspace-scoped file read/write tool only
 - Tests first, then implementation
 - `.mex` for memory, routing, and recurring runbooks
