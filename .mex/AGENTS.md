@@ -1,7 +1,7 @@
 ---
 name: agents
 description: Always-loaded project anchor for the persistent agent workspace. Read this first. Contains project identity, non-negotiables, commands, and pointer to ROUTER.md for full context.
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # BigBrainLittleBrain

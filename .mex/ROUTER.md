@@ -22,7 +22,7 @@ last_updated: 2026-07-16
 # Session Bootstrap
 
 If you haven't already read `AGENTS.md`, read it now - it contains the project identity, non-negotiables, and commands.
-If you haven't already read `HEARTBEAT.md`, read it now - it contains the lightweight health checks and recovery path.
+If you haven't already read `.mex/HEARTBEAT.md`, read it now - it contains the lightweight health checks and recovery path.
 
 Then read this file fully before doing anything else in this session.
 
@@ -34,7 +34,7 @@ Then read this file fully before doing anything else in this session.
 - OpenSpec owns behavioural requirements, proposed changes, and completed change history
 - Mex owns architecture, conventions, project state, reusable patterns, operational guidance, and   durable rationale
 - `.mex` agent-memory scaffold exists and is the primary operating memory
-- `HEARTBEAT.md` exists and defines the workspace health check path
+- `.mex/HEARTBEAT.md` is the authoritative agent-memory health and recovery path
 - Node.js + TypeScript bootstrap harness exists in `src/cli.ts`
 - Basic OpenAI-compatible agent loop works against a llama.cpp-style endpoint
 - Interactive CLI loop mode exists for running multiple agent turns in one session
@@ -77,7 +77,7 @@ Load the relevant file based on the current task. Always load `context/architect
 | Writing or reviewing code | `context/conventions.md` |
 | Making a design decision | `context/decisions.md` |
 | Setting up, running, or recovering the workspace | `context/setup.md` |
-| Checking workspace health or responding to a heartbeat | `HEARTBEAT.md` |
+| Checking workspace health or responding to a heartbeat | `.mex/HEARTBEAT.md` |
 | Any specific task | Check `patterns/INDEX.md` for a matching pattern |
 | Understanding required system behaviour | Read applicable files under `openspec/specs/` when present |
 | Planning or implementing a behavioral change | Follow `patterns/openspec-mex-handoff.md` and the applicable OpenSpec change |
@@ -119,11 +119,19 @@ Mex context must be updated after approval and implementation.
 
 For every task, follow this loop:
 
-1. **CONTEXT** - Load `HEARTBEAT.md` first for health, then the relevant context file(s). Check `patterns/INDEX.md` for a matching pattern. If one exists, follow it. Narrate what you load: "Loading architecture context..."
-2. **BUILD** - Do the work. If a pattern exists, follow its Steps. If you are about to deviate from an established pattern, say so before writing any code - state the deviation and why.
-3. **VERIFY** - Load `context/conventions.md` and run the Verify Checklist item by item. For behavioral changes also run `openspec validate --all`. State each item and whether the output passes. Do not summarise - enumerate explicitly.
-4. **DEBUG** - If verification fails, heartbeat reports staleness, or something breaks, check `patterns/INDEX.md` for a recovery pattern. Follow it. Fix the issue and re-run VERIFY.
-5. **GROW** - After meaningful work, run this binary checklist:
+1. **CONTEXT** - Load `.mex/HEARTBEAT.md` first for health, then the relevant context file(s). Check `patterns/INDEX.md` for a matching pattern. If one exists, follow it. Narrate what you load: "Loading architecture context..."
+2. **SPECIFY**
+   - Determine whether the task changes externally observable behaviour.
+   - Use OpenSpec for behavioural, API, security, integration, model-routing,
+     persistence, runtime configuration, or user-visible changes.
+   - Use exploration when scope or implementation direction is unclear.
+   - Create or update an OpenSpec change before implementing meaningful
+     behavioural work.
+   - If the task is behaviour-neutral, state why OpenSpec is not required.
+3. **BUILD** - Do the work. If a pattern exists, follow its Steps. If you are about to deviate from an established pattern, say so before writing any code - state the deviation and why.
+4. **VERIFY** - Load `context/conventions.md` and run the Verify Checklist item by item. For behavioral changes also run `openspec validate --all`. State each item and whether the output passes. Do not summarise - enumerate explicitly.
+5. **DEBUG** - If verification fails, heartbeat reports staleness, or something breaks, check `patterns/INDEX.md` for a recovery pattern. Follow it. Fix the issue and re-run VERIFY.
+6. **GROW** - After meaningful work, run this binary checklist:
    - **Ground:** What changed in reality? Name the changed behavior, system, command, dependency, or workflow.
    - **Record:** If project state changed, update the "Current Project State" section above. If documented facts changed, update the relevant `context/` file surgically.
    - **Orient:** If this task can recur and no pattern exists, create one in `patterns/` using `patterns/README.md`, then add it to `patterns/INDEX.md`. If a pattern exists but you learned a gotcha, update it.

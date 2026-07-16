@@ -16,7 +16,7 @@ An experiment creating a minimal agent harness where one big brain governs littl
 - Do not duplicate complete behavioral specifications in `.mex`.
 
 ## Non-Negotiables
-- Read `.mex/ROUTER.md` before task work and load the relevant `.mex` context and patterns.
+- Read `.mex/ROUTER.md` before task work and load the relevant `.mex` context and patterns, including `.mex/HEARTBEAT.md` for health/recovery work.
 - Keep executable TypeScript in `src/`; keep manifests and workflow documentation in their established folders.
 - Run the relevant code and documentation checks before handing off work.
 

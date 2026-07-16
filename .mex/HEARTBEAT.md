@@ -13,6 +13,7 @@ last_updated: 2026-07-16
 
 # Heartbeat
 
+This is the authoritative heartbeat for the development agent's `.mex` memory layer.
 Run these checks when the agent receives a heartbeat event or when the workspace is resumed after a pause.
 
 ## Checks
