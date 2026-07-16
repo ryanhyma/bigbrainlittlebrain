@@ -44,6 +44,7 @@ Then read this file fully before doing anything else in this session.
 - BigBrain and LittleBrain manifests exist as directory-based agent packages
 - `mex` CLI is available in this workspace for heartbeat, check, sync, and log
 - A Mex/OpenSpec handoff pattern exists for behavioral changes
+- Active OpenSpec change: `self-building-agent-workflow` defines context loading, controlled commands, reviewable Git persistence, and the self-building workflow
 - Git-backed repository history is available for durable change tracking
 
 **Not yet built:**
