@@ -1,38 +1,40 @@
 ---
 name: agents
 description: Always-loaded project anchor. Read this first. Contains project identity, non-negotiables, commands, and pointer to ROUTER.md for full context.
-last_updated: [YYYY-MM-DD]
+last_updated: 2026-07-16
 ---
 
 # [Project Name]
+BigBrainLittleBrain
 
 ## What This Is
-<!-- One sentence. What does this project do?
-     Length: 1 sentence maximum.
-     Not a tagline — a factual description of what the software does.
-     Example: "A REST API for managing inventory across multiple warehouse locations." -->
+An experiment creating a minimal agent harness where one big brain governs little brains.
+
+## Ownership
+- OpenSpec owns behavioral requirements, acceptance scenarios, proposed changes, designs, tasks, and completed change history.
+- `.mex` owns operational memory: architecture, conventions, setup, project state, runbooks, health, recovery, and rationale.
+- Do not duplicate complete behavioral specifications in `.mex`.
 
 ## Non-Negotiables
-<!-- Hard rules the agent must never violate. Not preferences — rules.
-     These are the things that, if broken, cause real damage to the codebase.
-     Length: 3-7 items maximum. More than 7 means the list has not been prioritised.
-     Example:
-     - Never write database queries outside of the repository layer
-     - Never commit secrets or API keys
-     - Always handle errors explicitly — no silent failures -->
+- Read `.mex/ROUTER.md` before task work and load the relevant `.mex` context and patterns.
+- Keep executable TypeScript in `src/`; keep manifests and workflow documentation in their established folders.
+- Run the relevant code and documentation checks before handing off work.
 
 ## Commands
-<!-- The exact commands needed to work on this project.
-     Include: run dev server, run tests, run linter, build.
-     Use the actual commands from this codebase — not placeholders.
-     Example:
-     - Dev: `npm run dev`
-     - Test: `npm test`
-     - Lint: `npm run lint`
-     - Build: `npm run build` -->
+
+- Install: `npm install`
+- Development: `npm run dev`
+- Tests: `npm test`
+- Type check: `npm run check`
+- Mex health: `mex heartbeat`
+- Mex drift: `mex check`
+- OpenSpec status: `openspec list`
+- OpenSpec health: `openspec doctor`
+- OpenSpec validation: `openspec validate --all`
 
 ## After Every Task
-After meaningful work, run GROW:
+After meaningful work, run GROW. For behavioral changes, use the OpenSpec lifecycle first and then update `.mex`:
+- OpenSpec: propose/design/tasks -> implement -> validate -> archive when complete
 - Ground: what changed in reality?
 - Record: update `.mex/ROUTER.md` and relevant `.mex/context/` files
 - Orient: create or update a `.mex/patterns/` runbook if this can recur

@@ -1,0 +1,27 @@
+schema: spec-driven
+
+context: |
+  BigBrainLittleBrain is a minimal Node.js 22.18+ and native TypeScript agent harness.
+  OpenSpec is the canonical source for externally observable behavior, requirements,
+  acceptance scenarios, proposed changes, change designs, implementation tasks, and
+  completed behavioral change history.
+  .mex is the canonical source for operational memory: architecture, conventions,
+  setup, project state, reusable patterns, health checks, recovery, and durable rationale.
+  OpenSpec artifacts must follow the constraints in .mex/context/ and must not copy
+  complete behavioral specifications into .mex. When an approved change alters an
+  architectural or operational constraint, update .mex after implementation.
+  Verify work with npm test, npm run check, mex heartbeat, mex check, and openspec validate --all.
+
+rules:
+  proposal:
+    - State the user-visible or externally observable behavior being changed.
+    - Include non-goals and identify any .mex context or decision that may need updating.
+  specs:
+    - Keep requirements and acceptance scenarios behavioral; do not turn this into an architecture dump.
+    - Reference relevant .mex context when a requirement depends on an operational constraint.
+  design:
+    - Respect .mex/context/architecture.md, stack.md, conventions.md, and decisions.md.
+    - Call out any intentional change to those constraints so .mex can be updated after approval.
+  tasks:
+    - Keep implementation tasks small and testable.
+    - Include verification for both the affected behavior and the Mex/OpenSpec workflow when relevant.

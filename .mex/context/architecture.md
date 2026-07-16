@@ -16,7 +16,7 @@ edges:
     condition: when adding a new command, agent folder, or harness capability
   - target: context/setup.md
     condition: when the flow involves recovery, restart, or bootstrap steps
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # Architecture
@@ -30,6 +30,7 @@ The CLI can also run in interactive loop mode, where it keeps asking for the nex
 `mex heartbeat` checks whether the current memory is still fresh.
 `mex check` and `mex sync` are the drift-recovery path when context and reality diverge.
 `mex log` records rationale, risks, and decisions that need to persist across sessions.
+OpenSpec under `openspec/` records behavioral requirements and the lifecycle of behavioral changes; its configured context points back to this Mex layer.
 Agent, tool, and skill definitions are written as markdown manifests in `agents/`, `tools/`, and `skills/`, while the executable TypeScript implementation stays under `src/`.
 There are no real services, machines, containers, or schedules defined yet; those remain [TO BE DETERMINED].
 
@@ -42,6 +43,7 @@ There are no real services, machines, containers, or schedules defined yet; thos
 - **Agent/tool/skill manifests** - `agents/`, `tools/`, and `skills/` hold human-readable package contracts and pointers back to the runtime code.
 - **Heartbeat routine** - lightweight operational check that detects stale context and recovery needs.
 - **Drift recovery loop** - `mex check` -> `mex sync --dry-run` -> `mex sync` when memory falls out of date.
+- **Behavioral change workflow** - OpenSpec proposal/spec/design/tasks -> implementation -> OpenSpec validation/archive -> Mex GROW for operational memory.
 - **Future brains** - bigbrain and littlebrain are still [TO BE DETERMINED] models and routing rules.
 
 ## External Dependencies

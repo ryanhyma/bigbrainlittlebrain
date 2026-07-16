@@ -8,7 +8,7 @@ edges:
     condition: when heartbeat issues are really setup or recovery issues
   - target: patterns/INDEX.md
     condition: when a heartbeat problem matches a known maintenance runbook
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # Heartbeat
@@ -23,6 +23,7 @@ Run these checks when the agent receives a heartbeat event or when the workspace
 4. If memory cleanup is due, inspect the workspace memory files, promote durable insights into the relevant scaffold files, and note what still needs inspection with `[TO BE DETERMINED]`.
 5. If the harness has restarted, re-read `AGENTS.md` and `.mex/ROUTER.md` before doing anything else.
 6. Do not perform unrelated work during heartbeat.
+7. When OpenSpec artifacts exist, run `openspec doctor`; run `openspec validate --all` when validating a behavioral change.
 
 ## Defaults
 

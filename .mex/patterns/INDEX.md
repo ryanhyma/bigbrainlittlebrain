@@ -12,3 +12,4 @@ Lookup table for all pattern files in this directory. Check here before starting
 | [restart-recover.md](restart-recover.md) | Recovering after an agent restart or workspace interruption |
 | [workspace-file-tool.md](workspace-file-tool.md) | Building or changing the workspace-scoped read/write file tool |
 | [sync-drift.md](sync-drift.md) | Repairing drift between the scaffold and current workspace reality |
+| [openspec-mex-handoff.md](openspec-mex-handoff.md) | Coordinating OpenSpec behavioral changes with Mex operational memory |

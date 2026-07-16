@@ -37,6 +37,26 @@ mex check
 - Workspace-scoped file read/write tool only
 - Tests first, then implementation
 - `.mex` for memory, routing, and recurring runbooks
+- OpenSpec for behavioral requirements, acceptance scenarios, change plans, tasks, and completed change history
+
+## Mex + OpenSpec Workflow
+
+Use `.mex` to understand and maintain the workspace. Use OpenSpec when a change affects
+observable behavior:
+
+1. Read `.mex/ROUTER.md`, the relevant context, and the pattern index.
+2. Create or continue an OpenSpec change for the behavioral contract and implementation plan.
+3. Implement and validate the change, then archive it when complete.
+4. Run the Mex GROW loop to update operational memory, runbooks, and rationale.
+
+Useful checks:
+
+```powershell
+mex heartbeat
+mex check
+openspec doctor
+openspec validate --all
+```
 
 ## Notes
 
