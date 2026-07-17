@@ -134,6 +134,12 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       input: process.stdin,
       output: process.stdout,
     });
+    config.confirmCommit = async (plan) => {
+      process.stdout.write(`Commit plan: ${plan.message}\n`);
+      process.stdout.write(`Changed paths: ${plan.changedPaths.join(", ") || "none"}\n`);
+      const answer = await session.question("Commit these changes? [y/N] ");
+      return /^y(es)?$/i.test(answer.trim());
+    };
     await runInteractiveLoop(config, session);
     return;
   }

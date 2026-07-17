@@ -18,12 +18,20 @@ edges:
     condition: when a decision changes setup or commands
   - target: HEARTBEAT.md
     condition: when a decision changes the heartbeat or recovery model
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # Decisions
 
 ## Decision Log
+
+### Separate behavioral documentation from operational memory
+**Date:** 2026-07-16
+**Status:** Active
+**Decision:** Use OpenSpec for behavioral contracts and change history, and `.mex` for operational memory and durable project context.
+**Reasoning:** The two systems solve different documentation problems; explicit ownership prevents conflicting copies while allowing each workflow to remain focused.
+**Alternatives considered:** Store everything in `.mex` (rejected because behavioral change artifacts need OpenSpec's lifecycle), store everything in OpenSpec (rejected because setup, recovery, architecture, and runbooks are operational memory).
+**Consequences:** Behavioral work must be validated with OpenSpec and operational consequences must be recorded through Mex GROW.
 
 ### Use agent-memory mode for this workspace
 **Date:** 2026-06-22

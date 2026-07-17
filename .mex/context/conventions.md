@@ -17,7 +17,7 @@ edges:
     condition: when a convention reflects a deliberate project choice
   - target: HEARTBEAT.md
     condition: when a convention affects health checks or operational recovery
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # Conventions
@@ -97,3 +97,8 @@ tools/file/tool.ts
 - [ ] `mex heartbeat` or `mex check` was used when state could drift.
 - [ ] No new service, model, or schedule was assumed without evidence.
 - [ ] Executable code stayed in `src/` and manifests stayed in `agents/`, `tools/`, or `skills/`.
+- [ ] Behavioral requirements and acceptance scenarios live in OpenSpec, not duplicated in `.mex`.
+- [ ] `openspec doctor` and `openspec validate --all` pass when OpenSpec artifacts are involved.
+- [ ] Every behavioral implementation adds or updates focused tests.
+- [ ] `npm run check` passes before a task is marked complete.
+- [ ] Git commits are confirmation-gated and preceded by a status/diff review.

@@ -17,7 +17,7 @@ edges:
     condition: when setup affects testing or file layout conventions
   - target: HEARTBEAT.md
     condition: when setup questions are really about health checks or recovery
-last_updated: 2026-06-22
+last_updated: 2026-07-16
 ---
 
 # Setup
@@ -40,10 +40,12 @@ last_updated: 2026-06-22
 1. `npm install`
 2. `mex heartbeat`
 3. `mex check`
-4. `npm run dev`
-5. `npm run dev -- --model <model> --base-url <http://host:port/v1> "task"`
-6. `npm run dev -- --loop --model <model> --base-url <http://host:port/v1>` to keep the CLI open for multiple turns.
-7. If you add a new agent/tool/skill package, create the markdown manifest first, then wire the implementation in `src/`.
+4. `openspec doctor`
+5. `openspec validate --all`
+6. `npm run dev`
+7. `npm run dev -- --model <model> --base-url <http://host:port/v1> "task"`
+8. `npm run dev -- --loop --model <model> --base-url <http://host:port/v1>` to keep the CLI open for multiple turns.
+9. If you add a new agent/tool/skill package, create the markdown manifest first, then wire the implementation in `src/`.
 
 ## Restart
 1. Re-read `AGENTS.md`, `.mex/ROUTER.md`, and `.mex/HEARTBEAT.md`.
@@ -80,6 +82,10 @@ last_updated: 2026-06-22
 - `mex sync --dry-run` - preview the smallest resync
 - `mex sync` - realign the scaffold to current truth
 - `mex log "<note>"` - record rationale, risks, or decisions
+- `openspec list` - list active behavioral changes
+- `openspec doctor` - check OpenSpec relationships and configuration
+- `openspec validate --all` - validate all OpenSpec specs and changes
+- `openspec archive <change-name>` - archive a completed behavioral change
 
 ## Common Issues
 - `mex heartbeat` reports stale files - inspect the file list, then resync or update the relevant context/pattern.
@@ -87,5 +93,6 @@ last_updated: 2026-06-22
 - The CLI will refuse to run without a `--model` value or `OPENAI_MODEL`.
 - The CLI will refuse to run without a task unless `--loop` or `--interactive` is set.
 - Node versions older than 22.18 do not meet the native TypeScript requirement for this workspace.
-- Agent/tool/skill folders are documentation-first until a runtime loader is added.
+- Agent/tool/skill folders remain documentation-first for general discovery, while the core workflow tools are now wired into the runtime.
+- The runtime now loads core Mex/OpenSpec context and exposes controlled command and Git workflow tools; general manifest discovery remains [TO BE DETERMINED].
 - [TO BE DETERMINED] first recovery issue after a real runtime service or model provider is added.
