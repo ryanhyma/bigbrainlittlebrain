@@ -25,6 +25,13 @@ export interface AgentRunOptions {
   apiKey?: string;
   maxSteps?: number;
   fetchImpl?: FetchLike;
+  confirmCommit?: (plan: {
+    message: string;
+    changedPaths: string[];
+    diff: string;
+    checks: Array<{ name: string; exitCode: number | null }>;
+    ready: boolean;
+  }) => Promise<boolean>;
 }
 
 export interface CliConfig {
@@ -35,6 +42,7 @@ export interface CliConfig {
   maxSteps: number;
   interactive: boolean;
   task?: string;
+  confirmCommit?: AgentRunOptions["confirmCommit"];
 }
 
 export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;

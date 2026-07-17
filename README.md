@@ -39,6 +39,11 @@ mex check
 - `.mex` for memory, routing, and recurring runbooks
 - OpenSpec for behavioral requirements, acceptance scenarios, change plans, tasks, and completed change history
 
+The harness can now load `.mex` and active OpenSpec context, run a restricted set of
+workspace checks, inspect Git changes, and prepare a commit plan. Commits require
+explicit user confirmation. Every behavioral implementation requires focused tests
+and a passing type check.
+
 ## Mex + OpenSpec Workflow
 
 Use `.mex` to understand and maintain the workspace. Use OpenSpec when a change affects
@@ -48,6 +53,12 @@ observable behavior:
 2. Create or continue an OpenSpec change for the behavioral contract and implementation plan.
 3. Implement and validate the change, then archive it when complete.
 4. Run the Mex GROW loop to update operational memory, runbooks, and rationale.
+
+During an interactive session, the harness follows this sequence automatically:
+
+```text
+load Mex/OpenSpec context -> plan -> edit files -> run checks -> review Git diff -> request commit confirmation
+```
 
 Useful checks:
 

@@ -93,5 +93,6 @@ last_updated: 2026-07-16
 - The CLI will refuse to run without a `--model` value or `OPENAI_MODEL`.
 - The CLI will refuse to run without a task unless `--loop` or `--interactive` is set.
 - Node versions older than 22.18 do not meet the native TypeScript requirement for this workspace.
-- Agent/tool/skill folders are documentation-first until a runtime loader is added.
+- Agent/tool/skill folders remain documentation-first for general discovery, while the core workflow tools are now wired into the runtime.
+- The runtime now loads core Mex/OpenSpec context and exposes controlled command and Git workflow tools; general manifest discovery remains [TO BE DETERMINED].
 - [TO BE DETERMINED] first recovery issue after a real runtime service or model provider is added.

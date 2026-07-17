@@ -19,6 +19,8 @@ An experiment creating a minimal agent harness where one big brain governs littl
 - Read `.mex/ROUTER.md` before task work and load the relevant `.mex` context and patterns, including `.mex/HEARTBEAT.md` for health/recovery work.
 - Keep executable TypeScript in `src/`; keep manifests and workflow documentation in their established folders.
 - Run the relevant code and documentation checks before handing off work.
+- Every behavioral implementation must add or update focused tests and pass `npm run check` before it is considered complete.
+- Git commits require explicit user confirmation after reviewing the proposed scope and checks.
 
 ## Commands
 
@@ -31,6 +33,7 @@ An experiment creating a minimal agent harness where one big brain governs littl
 - OpenSpec status: `openspec list`
 - OpenSpec health: `openspec doctor`
 - OpenSpec validation: `openspec validate --all`
+- Git review: `git status --short` and `git diff`
 
 ## After Every Task
 After meaningful work, run GROW. For behavioral changes, use the OpenSpec lifecycle first and then update `.mex`:
